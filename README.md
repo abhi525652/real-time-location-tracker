@@ -1,34 +1,40 @@
-# 📍 Real-Time Multi-User Location Tracker
+# 🌍 Geotrack-live
 
-A real-time location tracking web application that allows multiple users to share and view each other's live locations simultaneously on an interactive map.
+## 📌 Project Overview
+Geotrack-live is a **real-time multi-user location tracking system** that allows multiple users to share and view each other's live locations on a map.
+
+It is built using modern web technologies like **Node.js, Socket.IO, and Leaflet.js**, enabling fast and real-time communication between users.
 
 ---
 
 ## 🚀 Features
 
-- 📡 Real-time location tracking using WebSockets  
-- 👥 Multi-user support (track multiple users at the same time)  
-- 🗺️ Interactive map integration using Leaflet API  
-- 🔄 Live updates without page refresh  
-- 🌐 User-friendly and responsive UI  
+- 📍 Real-time location tracking  
+- 👥 Multi-user support  
+- 🗺️ Interactive map using Leaflet  
+- 🔄 Live updates using Socket.IO  
+- 🟢 Online / Offline user status  
+- 🔐 User session handling  
+- 👨‍👩‍👧 Group or room-based tracking  
+- 📡 Automatic location updates  
 
 ---
 
 ## 🛠️ Tech Stack
 
-**Frontend:**
+### Frontend:
 - HTML  
 - CSS  
 - JavaScript  
+- Leaflet.js  
 
-**Backend:**
+### Backend:
 - Node.js  
 - Express.js  
 - Socket.IO  
 
-**APIs & Libraries:**
-- Leaflet.js  
+### Tools:
+- Git & GitHub  
+- Render (Deployment)  
 
 ---
-
-

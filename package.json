@@ -1,21 +1,34 @@
 {
-  "name": "n",
+  "name": "geotrack",
   "version": "1.0.0",
-  "description": "",
+  "description": "Real-time location tracking with Email OTP authentication",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
-  "keywords": [],
-  "author": "abhishek",
+  "keywords": [
+    "location",
+    "tracking",
+    "otp",
+    "authentication"
+  ],
+  "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "ejs": "^4.0.1",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.0.3",
+    "ejs": "^5.0.2",
     "express": "^5.2.1",
-    "socket.io": "^4.8.3"
+    "jsonwebtoken": "^9.0.3",
+    "leaflet": "^1.9.4",
+    "mongoose": "^9.5.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.0.2"
   }
 }

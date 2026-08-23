@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoTrack | Verify & Join</title>
+    <style>
+        :root {
+            --blue: #3b82f6;
+            --dark: #0f172a;
+            --white: #ffffff;
+            --gray: #94a3b8;
+            --green: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* SYNTHETIC BACKGROUND */
+        .bg-grid {
+            position: absolute;
+            width: 200%; height: 200%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            top: -50%;
+            animation: move 20s linear infinite;
+            z-index: -1;
+        }
+        @keyframes move { from { background-position: 0 0; } to { background-position: 0 1000px; } }
+
+        /* CARD STYLE */
+        .page {
+            display: none;
+            width: 90%;
+            max-width: 420px;
+            padding: 30px;
+            background: rgba(30, 41, 59, 0.95);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .active { display: block; animation: appear 0.4s ease; }
+        @keyframes appear { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        p { color: var(--gray); margin-bottom: 20px; font-size: 14px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--blue); }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-blue { background: var(--blue); color: white; }
+        .btn-green { background: var(--green); color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--blue); color: var(--blue); }
+
+        /* Hiding sections for verification flow */
+        .hidden { display: none; }
+        
+        .step-indicator {
+            font-size: 12px;
+            color: var(--blue);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+
+    <div id="landing" class="page active">
+        <h1>Location Tracker</h1>
+        <p>Simple, real-time tracking for everyone.</p>
+        <button class="btn btn-blue" onclick="show('signin')">Login</button>
+        <button class="btn btn-outline" onclick="show('signup')">Create Account</button>
+    </div>
+
+    <div id="signin" class="page">
+        <h1>Welcome Back</h1>
+        <input type="text" id="login-userid" placeholder="User ID">
+        <input type="password" id="login-password" placeholder="Password">
+        <button class="btn btn-blue" onclick="loginUser()">Enter Map</button>
+        <span style="color:var(--gray); cursor:pointer; font-size:13px;" onclick="show('forgot')">Forgot Password?</span>
+        <button class="btn" style="background:none; color:white; margin-top:10px;" onclick="show('landing')">← Back</button>
+    </div>
+
+    <div id="signup" class="page">
+        <h1>Create account</h1>
+        <p>Enter your details to create your account.</p>
+        <input type="text" id="reg-name" placeholder="Full Name">
+        <input type="text" id="reg-userid" placeholder="Create your User ID">
+        <input type="password" id="reg-password" placeholder="Create Password">
+        <button class="btn btn-blue" onclick="createAccount()">Create Account</button>
+        <p id="signup-message" style="color: var(--green); font-size: 14px; display: none; text-align: left; margin-top: 12px;"></p>
+        <button class="btn" style="background:none; color:white;" onclick="show('landing')">Cancel</button>
+    </div>
+
+    <div id="forgot" class="page">
+        <h1>Find Account</h1>
+        <p>Enter email to reset password</p>
+        <input type="email" placeholder="Your Email">
+        <button class="btn btn-blue">Send Reset Code</button>
+        <button class="btn" style="background:none; color:white;" onclick="show('signin')">← Back to Login</button>
+    </div>
+
+    <script>
+        function show(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Simulating the backend flow
+        async function createAccount() {
+            const name = document.getElementById('reg-name').value.trim();
+            const userId = document.getElementById('reg-userid').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+            const messageEl = document.getElementById('signup-message');
+
+            if (!name || !userId || !password) {
+                return alert('Please fill in all account fields');
+            }
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, userId, password })
+                });
+
+                const contentType = response.headers.get('content-type') || '';
+                let data;
+                if (contentType.includes('application/json')) {
+                    data = await response.json();
+                } else {
+                    data = { error: await response.text() };
+                }
+
+                if (response.ok && data.success) {
+                    messageEl.style.display = 'block';
+                    messageEl.style.color = 'var(--green)';
+                    messageEl.textContent = 'Account created! You can now log in.';
+                } else {
+                    messageEl.style.display = 'block';
+                    messageEl.style.color = '#f97316';
+                    messageEl.textContent = 'Signup failed: ' + (data.error || JSON.stringify(data));
+                }
+            } catch (error) {
+                messageEl.style.display = 'block';
+                messageEl.style.color = '#f97316';
+                messageEl.textContent = 'Error: ' + error.message;
+            }
+        }
+
+        async function loginUser() {
+            const userId = document.getElementById('login-userid').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            if (!userId || !password) {
+                return alert('Please enter both User ID and Password');
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, password })
+                });
+                const contentType = response.headers.get('content-type') || '';
+                const data = contentType.includes('application/json') ? await response.json() : { error: await response.text() };
+                if (response.ok && data.success) {
+                    window.location.href = '/';
+                } else {
+                    alert('Login failed: ' + (data.error || JSON.stringify(data)));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>
